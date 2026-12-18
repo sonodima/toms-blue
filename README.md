@@ -1,43 +1,15 @@
-# BlueBuild Template &nbsp; [![bluebuild build badge](https://github.com/blue-build/template/actions/workflows/build.yml/badge.svg)](https://github.com/blue-build/template/actions/workflows/build.yml)
+# toms-blue
 
-See the [BlueBuild docs](https://blue-build.org/how-to/setup/) for quick setup instructions for setting up your own repository based on this template.
+This is the OS I run on my PC. It's Fedora Silverblue with my stuff baked in: the Nvidia drivers, the apps I use, and the few kernel tweaks that games with Easy Anti-Cheat want. It gets rebuilt every morning on top of Universal Blue's images, so I don't have to think about it.
 
-After setup, it is recommended you update this README to describe your custom image.
-
-## Installation
-
-> [!WARNING]  
-> [This is an experimental feature](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable), try at your own discretion.
-
-To rebase an existing atomic Fedora installation to the latest build:
-
-- First rebase to the unsigned image, to get the proper signing keys and policies installed:
-  ```
-  bootc switch ghcr.io/blue-build/template:latest
-  ```
-- Reboot to complete the rebase:
-  ```
-  systemctl reboot
-  ```
-- Then rebase to the signed image, like so:
-  ```
-  bootc switch --enforce-container-sigpolicy ghcr.io/blue-build/template:latest
-  ```
-- Reboot again to complete the installation
-  ```
-  systemctl reboot
-  ```
-
-The `latest` tag will automatically point to the latest build. That build will still always use the Fedora version specified in `recipe.yml`, so you won't get accidentally updated to the next major version.
-
-## ISO
-
-If build on Fedora Atomic, you can generate an offline ISO with the instructions available [here](https://blue-build.org/how-to/generate-iso/#_top). These ISOs cannot unfortunately be distributed on GitHub for free due to large sizes, so for public projects something else has to be used for hosting.
-
-## Verification
-
-These images are signed with [Sigstore](https://www.sigstore.dev/)'s [cosign](https://github.com/sigstore/cosign). You can verify the signature by downloading the `cosign.pub` file from this repo and running the following command:
+To switch to it from any Silverblue install:
 
 ```bash
-cosign verify --key cosign.pub ghcr.io/blue-build/template
+bootc switch ghcr.io/sonodima/toms-blue:latest
 ```
+
+Reboot, then run the same command again with `--enforce-container-sigpolicy` so updates are signature-checked from then on. Stick with `bootc` for updates too, otherwise the kernel arguments don't get applied.
+
+For anti-cheat games you also need Secure Boot on with Universal Blue's key enrolled (`ujust enroll-secure-boot-key`, password `universalblue`), plus TPM and VT-d turned on in the BIOS.
+
+It's built for me, but feel free to poke around or fork it.

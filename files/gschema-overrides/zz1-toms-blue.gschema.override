@@ -1,0 +1,10 @@
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/galaxy.jpg'
+picture-uri-dark='file:///usr/share/backgrounds/galaxy.jpg'
+
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+enable-hot-corners=false
+
+[org.gnome.mutter]
+edge-tiling=false
