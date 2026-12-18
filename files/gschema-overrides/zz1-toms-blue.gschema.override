@@ -8,3 +8,6 @@ enable-hot-corners=false
 
 [org.gnome.mutter]
 edge-tiling=false
+
+[org.gnome.shell]
+enabled-extensions=['ding@rastersoft.com', 'blur-my-shell@aunetx', 'tailscale-gnome-qs@tailscale-qs.github.io', 'dash-to-panel@jderose9.github.com']

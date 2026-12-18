@@ -36,6 +36,7 @@ modules:
         - ghostty
         - tailscale
         - gamemode
+        - ntsync-autoload
     remove:
       packages:
         - firefox
@@ -59,8 +60,15 @@ modules:
           - dev.zed.Zed
       - scope: user
 
+  - type: gnome-extensions
+    install:
+      - 2087 # Desktop Icons NG (DING)
+      - 3193 # Blur my Shell
+      - 9193 # Tailscale QS
+      - 1160 # Dash to Panel
+
   - type: gschema-overrides
-    include:
-      - zz1-toms-blue.gschema.override
+
+  - type: initramfs
 
   - type: signing
