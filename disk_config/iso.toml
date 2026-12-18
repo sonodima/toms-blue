@@ -2,5 +2,7 @@
 contents = """
 %post
 bootc switch --mutate-in-place --transport registry ghcr.io/sonodima/toms-blue:latest
+mokutil --timeout -1 || :
+echo -e "universalblue\nuniversalblue" | mokutil --import /etc/pki/akmods/certs/akmods-ublue.der || :
 %end
 """
