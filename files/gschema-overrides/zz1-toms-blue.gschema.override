@@ -6,8 +6,19 @@ picture-uri-dark='file:///usr/share/backgrounds/galaxy.jpg'
 color-scheme='prefer-dark'
 enable-hot-corners=false
 
+[org.gnome.desktop.wm.preferences]
+button-layout='appmenu:minimize,maximize,close'
+
 [org.gnome.mutter]
 edge-tiling=false
 
 [org.gnome.shell]
-enabled-extensions=['ding@rastersoft.com', 'blur-my-shell@aunetx', 'tailscale-gnome-qs@tailscale-qs.github.io', 'dash-to-panel@jderose9.github.com']
+favorite-apps=['org.gnome.Nautilus.desktop', 'com.google.Chrome.desktop', 'com.mitchellh.ghostty.desktop', 'dev.zed.Zed.desktop']
+enabled-extensions=['ding@rastersoft.com', 'tailscale-gnome-qs@tailscale-qs.github.io', 'vicinae@dagimg-dot']
+
+[org.gnome.desktop.wm.keybindings]
+switch-input-source=@as []
+switch-input-source-backward=@as []
+
+[org.gnome.settings-daemon.plugins.media-keys]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']

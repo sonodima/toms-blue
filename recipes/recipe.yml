@@ -29,11 +29,14 @@ modules:
       copr:
         - scottames/ghostty
         - jdxcode/mise
+        - quadratech188/vicinae
     install:
       packages:
         - helix
         - mise
         - ghostty
+        - vicinae
+        - xdg-terminal-exec
         - tailscale
         - gamemode
         - ntsync-autoload
@@ -42,32 +45,38 @@ modules:
         - firefox
         - firefox-langpacks
         - ptyxis
+        - gnome-software
 
   - type: systemd
     system:
       enabled:
         - tailscaled.service
+    user:
+      enabled:
+        - vicinae.service
 
   - type: default-flatpaks
     configurations:
       - notify: true
         scope: system
         install:
-          - com.google.Chrome # Yeah, I know... Just let me do my thing...
-          - com.valvesoftware.Steam
-          - com.epicgames.launcher
+          - io.github.kolunmi.Bazaar
           - com.bitwarden.desktop
+          - com.google.Chrome # Yeah, I know... Just let me do my thing...
           - dev.zed.Zed
       - scope: user
 
   - type: gnome-extensions
     install:
       - 2087 # Desktop Icons NG (DING)
-      - 3193 # Blur my Shell
       - 9193 # Tailscale QS
-      - 1160 # Dash to Panel
+      - 8594 # Vicinae
 
   - type: gschema-overrides
+
+  - type: bling
+    install:
+      - dconf-update-service
 
   - type: initramfs
 
