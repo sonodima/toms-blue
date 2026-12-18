@@ -8,10 +8,6 @@ jobs:
       contents: read
       packages: read
     steps:
-      - uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
-        with:
-          remove-codeql: true
-
       - run: echo "OWNER=$(id -u):$(id -g)" >> "$GITHUB_ENV"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -24,6 +20,7 @@ jobs:
           config-file: ./disk_config/iso.toml
           image: ghcr.io/sonodima/toms-blue:latest
           types: anaconda-iso
+          rootfs: btrfs
           chown: ${{ env.OWNER }}
           additional-args: --use-librepo=True
 

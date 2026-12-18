@@ -12,7 +12,7 @@ bootc switch ghcr.io/sonodima/toms-blue:latest
 
 Reboot, then run the same command again with `--enforce-container-sigpolicy` so updates are signature-checked from then on. Stick with `bootc` for updates too, otherwise the kernel arguments don't get applied.
 
-For a fresh install there's an ISO too: run the build-iso workflow from the Actions tab and grab it from the run's artifacts. It's kept for a week.
+For a fresh install there's an ISO too: run the iso workflow from the Actions tab and grab it from the run's artifacts. It's kept for a week.
 
 For anti-cheat games you also need TPM and VT-d turned on in the BIOS.
 
