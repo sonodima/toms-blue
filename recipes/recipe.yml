@@ -71,6 +71,13 @@ modules:
       - 2087 # Desktop Icons NG (DING)
       - 9193 # Tailscale QS
       - 8594 # Vicinae
+      - 3193 # Blur my Shell
+
+  # The gnome-extensions module drops exec bits, DING can't start without them
+  # https://github.com/blue-build/modules/issues/603
+  - type: script
+    snippets:
+      - chmod 0755 /usr/share/gnome-shell/extensions/ding@rastersoft.com/app/ding.js /usr/share/gnome-shell/extensions/ding@rastersoft.com/app/createThumbnail.js
 
   - type: gschema-overrides
 

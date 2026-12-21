@@ -4,17 +4,25 @@ picture-uri-dark='file:///usr/share/backgrounds/galaxy.jpg'
 
 [org.gnome.desktop.interface]
 color-scheme='prefer-dark'
-enable-hot-corners=false
+enable-animations=false
+text-scaling-factor=0.9
 
 [org.gnome.desktop.wm.preferences]
 button-layout='appmenu:minimize,maximize,close'
+
+[org.gnome.desktop.peripherals.mouse]
+accel-profile='custom'
+custom-accel-config={'pointer-step': <0.5>, 'pointer-speeds': <[0.0, 0.328, 0.655, 0.983, 1.474, 1.967, 2.461, 2.953, 3.446, 4.003, 4.752, 5.501, 6.25, 6.998, 7.747, 8.496, 9.245, 9.994, 10.742, 11.491, 12.24, 12.989, 13.738, 14.486, 15.234, 15.983, 16.732, 17.481, 19.012, 20.56]>}
 
 [org.gnome.mutter]
 edge-tiling=false
 
 [org.gnome.shell]
 favorite-apps=['org.gnome.Nautilus.desktop', 'com.google.Chrome.desktop', 'com.mitchellh.ghostty.desktop', 'dev.zed.Zed.desktop']
-enabled-extensions=['ding@rastersoft.com', 'tailscale-gnome-qs@tailscale-qs.github.io', 'vicinae@dagimg-dot']
+enabled-extensions=['ding@rastersoft.com', 'tailscale-gnome-qs@tailscale-qs.github.io', 'vicinae@dagimg-dot', 'blur-my-shell@aunetx']
+
+[org.gnome.shell.extensions.vicinae]
+show-status-indicator=false
 
 [org.gnome.desktop.wm.keybindings]
 switch-input-source=@as []
