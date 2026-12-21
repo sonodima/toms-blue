@@ -1,0 +1,9 @@
+// Let admins (wheel) manage the system libvirt (qemu:///system) without a
+// password, like libvirt's own 50-libvirt.rules does for the 'libvirt' group.
+// The 'libvirt' group can't be used here: on an image-based system it lives in
+// /usr/lib/group, and adding a user to it needs a post-install script.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.libvirt.unix.manage" && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});

@@ -40,6 +40,14 @@ modules:
         - tailscale
         - gamemode
         - ntsync-autoload
+        # Virtualization: libvirt's sockets are enabled by Fedora's presets.
+        - virt-manager
+        - libvirt-daemon-kvm
+        - libvirt-daemon-config-network
+        - qemu-kvm
+        - edk2-ovmf # UEFI + Secure Boot firmware (Windows 11)
+        - swtpm-tools # Virtual TPM (Windows 11)
+        - virglrenderer # VirGL / Venus 3D
     remove:
       packages:
         - firefox
