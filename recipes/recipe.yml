@@ -61,6 +61,7 @@ modules:
         scope: system
         install:
           - io.github.kolunmi.Bazaar
+          - com.ranfdev.DistroShelf
           - com.bitwarden.desktop
           - com.google.Chrome # Yeah, I know... Just let me do my thing...
           - dev.zed.Zed
