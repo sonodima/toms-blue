@@ -47,6 +47,19 @@ modules:
         - ptyxis
         - gnome-software
 
+  - type: dnf
+    repos:
+      files:
+        - https://git.unom.io/api/packages/unom/rpm/fedora-%OS_VERSION%.repo
+      keys: # Signs the packages, but the .repo file doesn't list it
+        - https://git.unom.io/api/packages/unom/generic/punktfunk-keys/1/RPM-GPG-KEY-punktfunk
+    install:
+      install-weak-deps: false
+      packages:
+        - punktfunk
+        - punktfunk-web
+        - punktfunk-scripting # Runs the game library plugins, enables its own service
+
   - type: systemd
     system:
       enabled:
@@ -61,6 +74,8 @@ modules:
     user:
       enabled:
         - vicinae.service
+        - punktfunk-host.service
+        - punktfunk-web.service
 
   - type: default-flatpaks
     configurations:
