@@ -30,6 +30,11 @@ edge-tiling=false
 favorite-apps=['org.gnome.Nautilus.desktop', 'com.google.Chrome.desktop', 'com.mitchellh.ghostty.desktop', 'dev.zed.Zed.desktop']
 enabled-extensions=['ding@rastersoft.com', 'tailscale-gnome-qs@tailscale-qs.github.io', 'vicinae@dagimg-dot', 'blur-my-shell@aunetx']
 
+[org.gnome.shell.extensions.ding]
+icon-size='small'
+show-home=false
+show-network-volumes=true
+
 [org.gnome.shell.extensions.vicinae]
 show-status-indicator=false
 
