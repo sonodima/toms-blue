@@ -52,6 +52,12 @@ modules:
       enabled:
         - sshd.service
         - tailscaled.service
+      masked:
+        - sleep.target
+        - suspend.target
+        - hibernate.target
+        - hybrid-sleep.target
+        - suspend-then-hibernate.target
     user:
       enabled:
         - vicinae.service
