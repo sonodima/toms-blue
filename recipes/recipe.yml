@@ -56,8 +56,8 @@ modules:
     install:
       install-weak-deps: false
       packages:
-        - punktfunk
-        - punktfunk-scripting # Runs the game library plugins, enables its own service
+        - punktfunk-0.48.0 # 0.49.0 leaves the virtual screen empty on GNOME
+        - punktfunk-scripting-0.48.0 # Runs the game library plugins, enables its own service
 
   - type: systemd
     system:
