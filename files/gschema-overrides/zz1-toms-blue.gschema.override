@@ -4,7 +4,6 @@ picture-uri-dark='file:///usr/share/backgrounds/galaxy.jpg'
 
 [org.gnome.desktop.interface]
 color-scheme='prefer-dark'
-enable-animations=false
 text-scaling-factor=0.9
 
 [org.gnome.desktop.session]
